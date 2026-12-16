@@ -1,0 +1,10 @@
+{
+  "name": "secure-internship-board",
+  "version": "1.0.0",
+  "description": "Integrated internship board with client/server validation, rate limiting, security headers, and tests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
