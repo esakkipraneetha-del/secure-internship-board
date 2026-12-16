@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Internship Board</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Internship Board</h1>
+      <p class="subtitle">Browse openings from the API and submit a validated application.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section aria-label="Internship listings">
+      <div class="controls">
+        <div class="field">
+          <label for="search-input">Search role, company, or location</label>
+          <input id="search-input" type="search" placeholder="e.g. Frontend, Remote" />
+        </div>
+        <div class="field">
+          <label for="domain-select">Domain</label>
+          <select id="domain-select">
+            <option value="all">All Domains</option>
+            <option value="Frontend">Frontend</option>
+            <option value="Backend">Backend</option>
+            <option value="Data">Data</option>
+            <option value="Design">Design</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="loading-state" class="status-msg" role="status" aria-live="polite">
+        Loading internships...
+      </p>
+      <div id="error-state" class="error-box hidden" role="alert" aria-live="assertive"></div>
+      <div id="listings-grid" class="grid"></div>
+    </section>
+
+    <aside class="form-card" aria-labelledby="apply-heading">
+      <h2 id="apply-heading">Apply for an Internship</h2>
+      <form id="application-form" novalidate>
+        <div class="field">
+          <label for="internship-select">Internship Role</label>
+          <select id="internship-select" name="internshipId" required></select>
+        </div>
+
+        <div class="field">
+          <label for="applicant-name">Full Name</label>
+          <input id="applicant-name" name="applicantName" type="text" required minlength="2" />
+        </div>
+
+        <div class="field">
+          <label for="applicant-email">Email Address</label>
+          <input id="applicant-email" name="email" type="email" required />
+        </div>
+
+        <div class="field">
+          <label for="portfolio-url">Portfolio or GitHub URL</label>
+          <input id="portfolio-url" name="portfolioUrl" type="url" required placeholder="https://..." />
+        </div>
+
+        <div class="field">
+          <label for="application-note">Why are you a good fit?</label>
+          <textarea id="application-note" name="note" rows="4" required minlength="10"></textarea>
+        </div>
+
+        <div id="form-feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+        <button type="submit" id="submit-btn" class="btn-primary">Submit Application</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
